@@ -1,0 +1,71 @@
+/* =======================================================
+   style.css - Custom Animasi & Enhancement untuk NusaRent
+   ======================================================= */
+
+/* 1. Kustomisasi Scrollbar (Biar terlihat lebih modern dari scrollbar bawaan browser) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #f8fafc; /* Warna abu-abu sangat terang */
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* Warna abu-abu */
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; /* Sedikit lebih gelap saat di-hover */
+}
+
+/* 2. Animasi "Fade-In Up" (Muncul Perlahan dari Bawah) untuk Grid Mobil */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    /* Animasi akan berjalan selama 0.8 detik, lalu posisinya menetap (forwards) */
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3. Animasi Efek Kilauan (Shine) untuk Tombol "CARI ARMADA" */
+.btn-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 50%;
+    height: 100%;
+    /* Membuat gradasi cahaya transparan-putih-transparan */
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    animation: shine 4s infinite; /* Mengulang kilauan setiap 4 detik */
+}
+
+@keyframes shine {
+    0% { left: -150%; }
+    20% { left: 200%; }
+    100% { left: 200%; } /* Sisa waktu digunakan sebagai jeda sebelum kilauan berikutnya */
+}
+
+/* 4. Animasi Mengambang (Floating) untuk Dekorasi/Ikon (Opsional) */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}

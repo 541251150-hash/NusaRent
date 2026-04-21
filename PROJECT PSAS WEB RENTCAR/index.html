@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NusaRent - Rental Mobil Resmi</title>
+    
+    <!-- Memuat CSS Tailwind untuk Desain -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Memuat Lucide Icons untuk Ikon Web -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Konfigurasi Font dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen bg-white text-slate-900">
+
+    <!-- Bagian Navigasi (Header) -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-blue-600 p-1.5 rounded-lg">
+                    <i data-lucide="car" class="h-6 w-6 text-white"></i>
+                </div>
+                <span class="font-black text-2xl tracking-tighter text-blue-600">Nusa<span class="text-slate-900">Rent</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-bold uppercase tracking-wider">
+                <a href="#" class="text-blue-600 border-b-2 border-blue-600 pb-1">Sewa Mobil</a>
+                <a href="#" class="hover:text-blue-600 transition-colors">Destinasi</a>
+                <a href="#" class="hover:text-blue-600 transition-colors">Tentang</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div id="user-status" class="text-xs font-bold text-slate-400">Menghubungkan...</div>
+                <i data-lucide="user" class="h-5 w-5 text-slate-400"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bagian Utama (Hero Section) & Form Pencarian -->
+    <section class="relative py-20 px-4 bg-gradient-to-b from-blue-50 to-white overflow-hidden">
+        <div class="max-w-7xl mx-auto text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">Jelajahi Indonesia <br/><span class="text-blue-600">Tanpa Batas.</span></h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10 font-medium">Layanan rental mobil resmi di kota-kota pariwisata terbaik Indonesia. Armada terbaru, harga transparan.</p>
+            
+            <!-- Kotak Pencarian -->
+            <div class="bg-white shadow-2xl rounded-3xl p-4 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 border border-slate-100">
+                <div class="text-left px-4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Kota Tujuan</label>
+                    <select id="search-location" class="w-full font-bold text-lg bg-transparent outline-none appearance-none cursor-pointer mt-1">
+                        <option value="Bali">Bali</option>
+                        <option value="Yogyakarta">Yogyakarta</option>
+                        <option value="Bandung">Bandung</option>
+                        <option value="Lombok">Lombok</option>
+                        <option value="Malang">Malang</option>
+                    </select>
+                </div>
+                <div class="text-left px-4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Waktu Sewa</label>
+                    <div class="flex items-center font-bold text-lg text-slate-800 mt-1 cursor-pointer">
+                        <i data-lucide="calendar" class="w-4 h-4 mr-2 text-blue-600"></i> Pilih Tanggal
+                    </div>
+                </div>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl py-4 transition-all shadow-lg shadow-blue-200">
+                    CARI ARMADA
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Katalog Mobil -->
+    <section class="max-w-7xl mx-auto px-4 py-20">
+        <div class="flex justify-between items-center mb-12">
+            <h2 class="text-3xl font-black">Armada Populer di <span id="display-location" class="text-blue-600">Bali</span></h2>
+            <div class="flex space-x-2">
+                <span class="bg-blue-100 text-blue-600 text-xs font-bold px-3 py-1 rounded-full">TERSEDIA</span>
+            </div>
+        </div>
+
+        <!-- Indikator Loading Data -->
+        <div id="loading" class="text-center py-20 font-bold text-slate-400">
+            <i data-lucide="loader" class="w-8 h-8 animate-spin mx-auto mb-4"></i>
+            Memuat armada terbaik...
+        </div>
+
+        <!-- Tempat Grid Mobil akan dimuat oleh JavaScript -->
+        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 hidden">
+            <!-- Data dari database akan masuk ke sini -->
+        </div>
+    </section>
+
+    <!-- Bagian Keunggulan Kami -->
+    <section class="bg-slate-50 py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-black mb-4">Mengapa Memilih NusaRent?</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto text-lg">Kami memberikan layanan terbaik dengan prioritas pada kenyamanan, keamanan, dan kepuasan perjalanan Anda di seluruh nusantara.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Fitur 1 -->
+                <div class="bg-white p-8 rounded-[32px] shadow-sm border border-slate-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="shield-check" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Aman & Terpercaya</h3>
+                    <p class="text-slate-500">Armada rutin diservis, bersih, dan dilindungi asuransi all-risk penuh untuk ketenangan Anda selama perjalanan.</p>
+                </div>
+                <!-- Fitur 2 -->
+                <div class="bg-white p-8 rounded-[32px] shadow-sm border border-slate-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-20 h-20 bg-orange-50 text-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="headphones" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Layanan 24/7</h3>
+                    <p class="text-slate-500">Tim customer support kami selalu siap sedia membantu perjalanan dan kendala Anda kapan pun dibutuhkan.</p>
+                </div>
+                <!-- Fitur 3 -->
+                <div class="bg-white p-8 rounded-[32px] shadow-sm border border-slate-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-20 h-20 bg-green-50 text-green-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="map-pin" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Bebas Lokasi</h3>
+                    <p class="text-slate-500">Kemudahan layanan antar-jemput armada di hotel, bandara, atau stasiun di berbagai titik kota pariwisata.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Bawah (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 py-16 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-slate-800 pb-12 mb-8">
+            <!-- Brand & Info -->
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center space-x-2 mb-6">
+                    <div class="bg-blue-600 p-1.5 rounded-lg">
+                        <i data-lucide="car" class="h-6 w-6 text-white"></i>
+                    </div>
+                    <span class="font-black text-2xl tracking-tighter text-white">Nusa<span class="text-slate-500">Rent</span></span>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">Solusi mobilitas premium terpercaya untuk pengalaman liburan dan perjalanan bisnis terbaik di seluruh Indonesia.</p>
+            </div>
+            
+            <!-- Link Layanan -->
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Layanan</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="#" class="hover:text-blue-500 transition">Sewa Lepas Kunci</a></li>
+                    <li><a href="#" class="hover:text-blue-500 transition">Sewa dengan Supir</a></li>
+                    <li><a href="#" class="hover:text-blue-500 transition">Antar Jemput Bandara</a></li>
+                    <li><a href="#" class="hover:text-blue-500 transition">Sewa Jangka Panjang</a></li>
+                </ul>
+            </div>
+            
+            <!-- Link Perusahaan -->
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Perusahaan</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="#" class="hover:text-blue-500 transition">Tentang Kami</a></li>
+                    <li><a href="#" class="hover:text-blue-500 transition">Syarat & Ketentuan</a></li>
+                    <li><a href="#" class="hover:text-blue-500 transition">Kebijakan Privasi</a></li>
+                    <li><a href="#" class="hover:text-blue-500 transition">Pusat Bantuan</a></li>
+                </ul>
+            </div>
+            
+            <!-- Kontak -->
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Hubungi Kami</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li class="flex items-center"><i data-lucide="phone" class="w-5 h-5 mr-3 text-slate-500"></i> 0800-123-RENT (7368)</li>
+                    <li class="flex items-center"><i data-lucide="mail" class="w-5 h-5 mr-3 text-slate-500"></i> cs@nusarent.id</li>
+                    <li class="flex items-start"><i data-lucide="map-pin" class="w-5 h-5 mr-3 text-slate-500 flex-shrink-0"></i> <span>Gedung Nusa, Jl. Sudirman No. 8, Jakarta Selatan</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Copyright & Sosial Media -->
+        <div class="max-w-7xl mx-auto text-sm text-slate-500 flex flex-col md:flex-row justify-between items-center">
+            <p>&copy; 2026 NusaRent. Seluruh Hak Cipta Dilindungi.</p>
+            <div class="flex space-x-6 mt-6 md:mt-0">
+                <a href="#" class="hover:text-white transition transform hover:scale-110"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-white transition transform hover:scale-110"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-white transition transform hover:scale-110"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bagian Pop-up (Modal) Konfirmasi Sewa -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md transition-opacity">
+        <div class="bg-white rounded-[40px] p-8 max-w-md w-full shadow-2xl relative">
+            <h2 class="text-2xl font-black mb-6">Konfirmasi Sewa</h2>
+            
+            <div class="bg-slate-50 p-4 rounded-3xl mb-6">
+                <p id="modal-car-name" class="font-bold text-lg">Nama Mobil</p>
+                <div class="flex items-center justify-between mt-2">
+                    <p class="text-sm text-slate-500 font-medium"><span id="modal-location">Lokasi</span></p>
+                    
+                    <!-- Pengatur Hari -->
+                    <div class="flex items-center bg-white rounded-xl border border-slate-200 p-1">
+                        <button onclick="window.updateDays(-1)" class="w-8 h-8 flex justify-center items-center rounded-lg text-slate-600 hover:text-blue-600 font-bold">-</button>
+                        <span id="modal-days" class="w-10 text-center font-bold text-sm">1 Hari</span>
+                        <button onclick="window.updateDays(1)" class="w-8 h-8 flex justify-center items-center rounded-lg text-slate-600 hover:text-blue-600 font-bold">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center mb-8">
+                <span class="font-bold text-slate-400">Total</span>
+                <span id="modal-total-price" class="text-3xl font-black text-blue-600">Rp 0</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="window.closeModal()" class="bg-slate-100 py-4 rounded-2xl font-bold hover:bg-slate-200 transition">BATAL</button>
+                <button onclick="window.confirmBooking()" class="bg-blue-600 text-white py-4 rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-200">KONFIRMASI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Sukses / Gagal (Toast) -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-8 py-4 rounded-full font-bold shadow-2xl z-[200] opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <span id="toast-message">Pesan disini</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LOGIKA JAVASCRIPT & FIREBASE -->
+    <!-- (Bagian yang menghubungkan fungsi ke HTML) -->
+    <!-- ========================================== -->
+    <script type="module">
+        // 1. Mengimpor library Firebase dari CDN
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 2. Konfigurasi Database (Gunakan punya Anda sendiri jika di VS Code)
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : { projectId: "demo-project" };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nusa-rent-v1';
+
+        // Mengaktifkan Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // 3. Variabel penyimpan data sementara (State)
+        let currentUser = null;
+        let carsData = [];
+        let selectedCar = null;
+        let bookingDays = 1;
+
+        // 4. Mengambil elemen HTML menggunakan ID agar bisa diubah via Javascript
+        const carsGrid = document.getElementById('cars-grid');
+        const loadingIndicator = document.getElementById('loading');
+        const searchLocationSelect = document.getElementById('search-location');
+        const displayLocation = document.getElementById('display-location');
+        const userStatus = document.getElementById('user-status');
+        
+        const bookingModal = document.getElementById('booking-modal');
+        const modalCarName = document.getElementById('modal-car-name');
+        const modalLocation = document.getElementById('modal-location');
+        const modalDays = document.getElementById('modal-days');
+        const modalTotalPrice = document.getElementById('modal-total-price');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        // Memunculkan semua ikon lucide di HTML
+        lucide.createIcons();
+
+        // Fungsi mengubah angka menjadi format Rupiah
+        const formatIDR = (price) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price);
+        };
+
+        // Event: Saat pilihan lokasi diubah, teks lokasi ikut berubah
+        searchLocationSelect.addEventListener('change', (e) => {
+            displayLocation.textContent = e.target.value;
+        });
+
+        // 5. Autentikasi Pengguna Otomatis
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth); // Login sebagai tamu anonim
+                }
+            } catch (error) {
+                console.error("Auth error:", error);
+                showToast("Gagal terhubung ke server database.");
+            }
+        };
+        initAuth();
+
+        // Mengecek apakah login berhasil
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                userStatus.textContent = `User: ${user.uid.substring(0,5)}...`;
+                loadCarsData(); // Menarik data dari database jika berhasil login
+            }
+        });
+
+        // 6. Mengambil Data Daftar Mobil dari Firestore
+        function loadCarsData() {
+            if (!currentUser) return;
+
+            const carsCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'cars');
+            
+            onSnapshot(carsCollectionRef, (snapshot) => {
+                if (snapshot.empty) {
+                    seedDatabase(carsCollectionRef); // Isi otomatis jika database kosong
+                } else {
+                    carsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    renderCars(); // Render/tampilkan ke HTML
+                }
+            }, (error) => {
+                console.error("Firestore read error:", error);
+                loadingIndicator.innerHTML = 'Gagal memuat data.';
+            });
+        }
+
+        // 7. Menulis kode HTML secara dinamis untuk setiap mobil
+        function renderCars() {
+            loadingIndicator.classList.add('hidden'); // Sembunyikan tulisan loading
+            carsGrid.classList.remove('hidden');      // Tampilkan kontainer grid
+            carsGrid.innerHTML = '';                  // Kosongkan isinya terlebih dahulu
+
+            carsData.forEach((car, index) => {
+                // Menyiapkan Card HTML per mobil
+                const carCard = `
+                    <div class="group bg-white rounded-[32px] overflow-hidden border border-slate-100 hover:shadow-2xl transition-all duration-500 flex flex-col">
+                        <div class="h-60 relative overflow-hidden bg-slate-100">
+                            <img src="${car.imageUrl}" alt="${car.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onerror="this.src='https://via.placeholder.com/500x300?text=Foto+Mobil'">
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">${car.category}</div>
+                        </div>
+                        <div class="p-8 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-black mb-2">${car.name}</h3>
+                                <div class="flex space-x-4 mb-6 text-slate-500 text-sm font-bold">
+                                    <span class="flex items-center"><i data-lucide="user" class="w-4 h-4 mr-1 text-blue-600"></i> ${car.seats} Kursi</span>
+                                    <span class="flex items-center"><i data-lucide="settings" class="w-4 h-4 mr-1 text-blue-600"></i> ${car.transmission}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-4 mt-auto">
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Mulai dari</p>
+                                    <p class="text-xl font-black text-blue-600">${formatIDR(car.price)}<span class="text-xs text-slate-400 font-bold">/hr</span></p>
+                                </div>
+                                <button onclick="window.openModal(${index})" class="bg-slate-900 text-white px-6 py-3 rounded-2xl font-bold hover:bg-blue-600 transition-colors">SEWA</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                carsGrid.innerHTML += carCard; // Memasukkan html card ke dalam grid
+            });
+
+            // Mengaktifkan ikon pada data yang baru dirender
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // FUNGSI POP-UP MODAL (Export ke Window)
+        // ==========================================
+
+        // Membuka modal dan mengisi datanya
+        window.openModal = (carIndex) => {
+            selectedCar = carsData[carIndex];
+            bookingDays = 1;
+            
+            modalCarName.textContent = selectedCar.name;
+            modalLocation.textContent = searchLocationSelect.value;
+            window.updateDays(0); 
+
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+            setTimeout(() => { bookingModal.classList.remove('opacity-0'); }, 10);
+        };
+
+        // Menutup modal
+        window.closeModal = () => {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+            selectedCar = null;
+        };
+
+        // Mengubah jumlah hari sewa
+        window.updateDays = (change) => {
+            const newDays = bookingDays + change;
+            if (newDays >= 1) {
+                bookingDays = newDays;
+                modalDays.textContent = `${bookingDays} Hari`;
+                modalTotalPrice.textContent = formatIDR(selectedCar.price * bookingDays);
+            }
+        };
+
+        // Menekan Tombol Konfirmasi Booking
+        window.confirmBooking = async () => {
+            if (!currentUser || !selectedCar) return;
+
+            try {
+                // Menyimpan Data Pesanan ke Database User
+                const userBookingsRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'bookings');
+                await addDoc(userBookingsRef, {
+                    carName: selectedCar.name,
+                    location: searchLocationSelect.value,
+                    days: bookingDays,
+                    totalPrice: selectedCar.price * bookingDays,
+                    status: 'Menunggu Konfirmasi',
+                    bookingDate: serverTimestamp()
+                });
+
+                window.closeModal();
+                showToast("Booking berhasil tersimpan di sistem!");
+            } catch (error) {
+                console.error("Error booking:", error);
+                showToast("Gagal melakukan booking.");
+            }
+        };
+
+        // Fungsi menampilkan Toast (Notifikasi hijau di bawah)
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // ==========================================
+        // DATA DEFAULT (Digunakan hanya jika db kosong)
+        // ==========================================
+        const defaultCars = [
+            { name: "Toyota Avanza Facelift", category: "MPV", transmission: "Automatic", seats: 7, price: 350000, imageUrl: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500&q=80" },
+            { name: "Honda Brio RS", category: "City Car", transmission: "Automatic", seats: 5, price: 300000, imageUrl: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=500&q=80" },
+            { name: "Mitsubishi Xpander Ultimate", category: "MPV", transmission: "Automatic", seats: 7, price: 450000, imageUrl: "https://images.unsplash.com/photo-1619682817481-e994891cd1f5?w=500&q=80" },
+            { name: "Toyota Innova Zenix", category: "Premium MPV", transmission: "Automatic", seats: 7, price: 750000, imageUrl: "https://images.unsplash.com/photo-1550355291-bbee04a92027?w=500&q=80" },
+            { name: "Toyota Fortuner GR Sport", category: "Luxury SUV", transmission: "Automatic", seats: 7, price: 1200000, imageUrl: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&q=80" },
+            { name: "Toyota Alphard Transformer", category: "VVIP", transmission: "Automatic", seats: 7, price: 2500000, imageUrl: "https://images.unsplash.com/photo-1616455579100-2ceaa4eb2d37?w=500&q=80" }
+        ];
+
+        async function seedDatabase(collectionRef) {
+            try {
+                for (const car of defaultCars) {
+                    await addDoc(collectionRef, { ...car, createdAt: serverTimestamp() });
+                }
+                console.log("Database awal berhasil dibuat");
+            } catch (error) {
+                console.error("Error seeding:", error);
+            }
+        }
+    </script>
+</body>
+</html>
